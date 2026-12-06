@@ -13,6 +13,8 @@ let g:colors_name = "railscasts"
 
 hi Normal                    guifg=#e4e4e4 guibg=#121212 ctermfg=254 ctermbg=233
 hi Search                    guifg=#ffffff guibg=#5f5f87 gui=NONE ctermfg=15 ctermbg=60 cterm=NONE
+hi IncSearch                 guifg=#121212 guibg=#ffdf5f gui=NONE ctermfg=233 ctermbg=221 cterm=NONE
+hi! link CurSearch IncSearch
 hi Visual                    guibg=#5f5f87 ctermbg=60
 hi LineNr                    guifg=#666666 ctermfg=242
 hi Cursor                    guifg=#000000 guibg=#FFFFFF ctermfg=0 ctermbg=15
@@ -39,6 +41,14 @@ hi User8                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ct
 hi User9                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ctermbg=241 cterm=bold
 hi StatusLine                guifg=#e4e4e4 guibg=#606060 gui=NONE ctermfg=254 ctermbg=241 cterm=NONE
 hi StatusLineNC              guifg=#a8a8a8 guibg=#303030 gui=NONE ctermfg=248 ctermbg=236 cterm=NONE
+hi! link StatusLineTerm StatusLine
+hi! link StatusLineTermNC StatusLineNC
+
+" TabLine
+" -------
+hi TabLine                   guifg=#a8a8a8 guibg=#303030 gui=NONE ctermfg=248 ctermbg=236 cterm=NONE
+hi TabLineFill               guifg=#a8a8a8 guibg=#1c1c1c gui=NONE ctermfg=248 ctermbg=234 cterm=NONE
+hi TabLineSel                guifg=#ffffff guibg=#606060 gui=bold ctermfg=15 ctermbg=241 cterm=bold
 
 " Folds
 " -----
@@ -50,11 +60,19 @@ hi! link FoldColumn SignColumn
 " ------------------
 hi NonText                   guifg=#767676 gui=NONE cterm=NONE ctermfg=243
 hi SpecialKey                guifg=#767676 gui=NONE cterm=NONE ctermfg=243
+hi! link EndOfBuffer NonText
+hi Conceal                   guifg=#767676 guibg=NONE gui=NONE ctermfg=243 ctermbg=NONE cterm=NONE
 
 " Misc
 " ----
 " directory names and other special names in listings
 hi Directory                 guifg=#87af5f gui=NONE ctermfg=107 cterm=NONE
+hi WildMenu                  guifg=#121212 guibg=#87af5f gui=bold ctermfg=233 ctermbg=107 cterm=bold
+hi QuickFixLine              guifg=#ffffff guibg=#5f5f87 gui=bold ctermfg=15 ctermbg=60 cterm=bold
+hi ErrorMsg                  guifg=#ffffff guibg=#990000 gui=bold ctermfg=15 ctermbg=88 cterm=bold
+hi MoreMsg                   guifg=#87af5f guibg=NONE gui=bold ctermfg=107 ctermbg=NONE cterm=bold
+hi ModeMsg                   guifg=#e4e4e4 guibg=NONE gui=bold ctermfg=254 ctermbg=NONE cterm=bold
+hi Question                  guifg=#87af5f guibg=NONE gui=bold ctermfg=107 ctermbg=NONE cterm=bold
 
 " Popup Menu
 " ----------
@@ -72,10 +90,14 @@ hi PmenuThumb                guifg=#ffffff guibg=#a8a8a8 gui=NONE ctermfg=15 cte
 hi Comment                   guifg=#af875f ctermfg=137
 hi Todo                      guifg=#df5f5f guibg=NONE gui=bold ctermfg=167 ctermbg=NONE cterm=bold
 hi Constant                  guifg=#6D9CBE ctermfg=73
+hi! link Boolean Constant
 hi Error                     guifg=#FFFFFF guibg=#990000 ctermfg=15 ctermbg=88
 hi WarningMsg                guifg=#ffaf00 guibg=NONE ctermfg=214 ctermbg=NONE
 hi Identifier                guifg=#ffdf5f gui=NONE ctermfg=221 cterm=NONE
+hi Function                  guifg=#ffc66d gui=NONE ctermfg=221 cterm=NONE
 hi Keyword                   guifg=#af5f00 gui=NONE ctermfg=130 cterm=NONE
+hi Operator                  guifg=#e4e4e4 gui=NONE ctermfg=254 cterm=NONE
+hi Delimiter                 guifg=#a8a8a8 gui=NONE ctermfg=248 cterm=NONE
 hi Number                    guifg=#87af5f ctermfg=107
 hi Statement                 guifg=#af5f00 gui=NONE ctermfg=130 cterm=NONE
 hi String                    guifg=#87af5f ctermfg=107

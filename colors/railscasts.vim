@@ -14,16 +14,22 @@ let g:colors_name = "railscasts"
 hi Normal                    guifg=#e4e4e4 guibg=#121212 ctermfg=254 ctermbg=233
 hi Search                    guifg=#ffffff guibg=#5f5f87 gui=NONE ctermfg=15 ctermbg=60 cterm=NONE
 hi IncSearch                 guifg=#121212 guibg=#ffdf5f gui=NONE ctermfg=233 ctermbg=221 cterm=NONE
-hi! link CurSearch IncSearch
+hi CurSearch                 guifg=#121212 guibg=#ffdf5f gui=NONE ctermfg=233 ctermbg=221 cterm=NONE
 hi Visual                    guibg=#5f5f87 ctermbg=60
 hi LineNr                    guifg=#666666 ctermfg=242
 hi Cursor                    guifg=#000000 guibg=#FFFFFF ctermfg=0 ctermbg=15
 hi CursorLine                guibg=#1c1c1c gui=NONE ctermbg=234 cterm=NONE
 hi CursorLineNr              guifg=#a9a8a8 gui=NONE ctermfg=248 cterm=NONE
 hi ColorColumn               guibg=#1c1c1c ctermbg=234
-hi! link CursorColumn ColorColumn
+hi CursorColumn              guibg=#1c1c1c ctermbg=234
 hi VertSplit                 guifg=#444444 guibg=#121212 gui=NONE ctermfg=238 ctermbg=233 cterm=NONE
+hi WinSeparator              guifg=#444444 guibg=#121212 gui=NONE ctermfg=238 ctermbg=233 cterm=NONE
 hi SignColumn                guifg=#FFFFFF guibg=NONE ctermfg=15 ctermbg=NONE
+hi NormalFloat               guifg=#e4e4e4 guibg=#1c1c1c ctermfg=254 ctermbg=234
+hi FloatBorder               guifg=#666666 guibg=#1c1c1c ctermfg=242 ctermbg=234
+hi FloatTitle                guifg=#ffc66d guibg=#1c1c1c gui=bold ctermfg=221 ctermbg=234 cterm=bold
+hi WinBar                    guifg=#e4e4e4 guibg=#1c1c1c gui=bold ctermfg=254 ctermbg=234 cterm=bold
+hi WinBarNC                  guifg=#a8a8a8 guibg=#1c1c1c gui=NONE ctermfg=248 ctermbg=234 cterm=NONE
 
 " StatusLine
 " Bold
@@ -73,6 +79,7 @@ hi ErrorMsg                  guifg=#ffffff guibg=#990000 gui=bold ctermfg=15 cte
 hi MoreMsg                   guifg=#87af5f guibg=NONE gui=bold ctermfg=107 ctermbg=NONE cterm=bold
 hi ModeMsg                   guifg=#e4e4e4 guibg=NONE gui=bold ctermfg=254 ctermbg=NONE cterm=bold
 hi Question                  guifg=#87af5f guibg=NONE gui=bold ctermfg=107 ctermbg=NONE cterm=bold
+hi OkMsg                     guifg=#87af5f guibg=NONE gui=NONE ctermfg=107 ctermbg=NONE cterm=NONE
 
 " Popup Menu
 " ----------
@@ -115,8 +122,25 @@ hi DiffText                  guifg=#FFFFFF guibg=#af0000 gui=bold ctermfg=15 cte
 
 hi diffAdded                 guifg=#87af5f ctermfg=107
 hi diffRemoved               guifg=#df5f5f ctermfg=167
+hi Added                     guifg=#87af5f ctermfg=107
+hi Removed                   guifg=#df5f5f ctermfg=167
+hi Changed                   guifg=#6D9CBE ctermfg=73
 hi diffNewFile               guifg=#FFFFFF guibg=NONE gui=bold ctermfg=15 ctermbg=NONE cterm=bold
 hi diffFile                  guifg=#FFFFFF guibg=NONE gui=bold ctermfg=15 ctermbg=NONE cterm=bold
+
+" Diagnostics (LSP)
+" -----------------
+hi DiagnosticError           guifg=#df5f5f guibg=NONE ctermfg=167 ctermbg=NONE
+hi DiagnosticWarn            guifg=#ffaf00 guibg=NONE ctermfg=214 ctermbg=NONE
+hi DiagnosticInfo            guifg=#6D9CBE guibg=NONE ctermfg=73 ctermbg=NONE
+hi DiagnosticHint            guifg=#87d7af guibg=NONE ctermfg=115 ctermbg=NONE
+hi DiagnosticOk              guifg=#87af5f guibg=NONE ctermfg=107 ctermbg=NONE
+hi DiagnosticDeprecated      guifg=#a8a8a8 guibg=NONE guisp=#df5f5f gui=strikethrough ctermfg=248 ctermbg=NONE cterm=strikethrough
+hi DiagnosticUnderlineError  guifg=NONE guibg=NONE guisp=#df5f5f gui=undercurl ctermfg=167 ctermbg=NONE cterm=underline
+hi DiagnosticUnderlineWarn   guifg=NONE guibg=NONE guisp=#ffaf00 gui=undercurl ctermfg=214 ctermbg=NONE cterm=underline
+hi DiagnosticUnderlineInfo   guifg=NONE guibg=NONE guisp=#6D9CBE gui=undercurl ctermfg=73 ctermbg=NONE cterm=underline
+hi DiagnosticUnderlineHint   guifg=NONE guibg=NONE guisp=#87d7af gui=undercurl ctermfg=115 ctermbg=NONE cterm=underline
+hi DiagnosticUnderlineOk     guifg=NONE guibg=NONE guisp=#87af5f gui=undercurl ctermfg=107 ctermbg=NONE cterm=underline
 
 
 " Ruby
@@ -167,3 +191,38 @@ hi! link htmlEndTag           xmlEndTag
 hi checkbox                  guifg=#808080 guibg=NONE gui=NONE ctermfg=244 ctermbg=NONE cterm=NONE
 hi checkboxDone              guifg=#5fff00 guibg=NONE gui=bold ctermfg=82 ctermbg=NONE cterm=bold
 hi checkboxNotDone           guifg=#5fafff guibg=NONE gui=bold ctermfg=75 ctermbg=NONE cterm=bold
+
+" Treesitter (Neovim)
+" -------------------
+if has('nvim')
+  hi @variable               guifg=#e4e4e4 ctermfg=254
+  hi @variable.builtin       guifg=#ffdf5f ctermfg=221
+  hi @variable.parameter     guifg=#dfdfff ctermfg=189
+  hi @variable.member        guifg=#dfdfff ctermfg=189
+  hi @property               guifg=#dfdfff ctermfg=189
+  hi! link @constant         Constant
+  hi! link @constant.builtin Constant
+  hi! link @module           Type
+  hi! link @string           String
+  hi! link @string.escape    Special
+  hi! link @string.special.symbol Constant
+  hi! link @number           Number
+  hi! link @boolean          Boolean
+  hi! link @type             Type
+  hi! link @type.builtin     Type
+  hi! link @function         Function
+  hi! link @function.builtin Function
+  hi! link @function.method  Function
+  hi! link @constructor      Type
+  hi! link @keyword          Keyword
+  hi! link @operator         Operator
+  hi! link @punctuation      Delimiter
+  hi! link @punctuation.special Special
+  hi! link @comment          Comment
+  hi! link @tag              xmlTag
+  hi! link @tag.attribute    Identifier
+  hi! link @tag.delimiter    Delimiter
+  hi! link @diff.plus        Added
+  hi! link @diff.minus       Removed
+  hi! link @diff.delta       Changed
+endif

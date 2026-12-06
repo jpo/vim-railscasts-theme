@@ -12,7 +12,7 @@ endif
 let g:colors_name = "railscasts"
 
 hi Normal                    guifg=#e4e4e4 guibg=#121212 ctermfg=254 ctermbg=233
-hi Search                    guifg=#000000 guibg=#5f5f87 gui=NONE ctermfg=0 ctermbg=60 cterm=NONE
+hi Search                    guifg=#ffffff guibg=#5f5f87 gui=NONE ctermfg=15 ctermbg=60 cterm=NONE
 hi Visual                    guibg=#5f5f87 ctermbg=60
 hi LineNr                    guifg=#666666 ctermfg=242
 hi Cursor                    guifg=#000000 guibg=#FFFFFF ctermfg=0 ctermbg=15
@@ -27,18 +27,18 @@ hi SignColumn                guifg=#FFFFFF guibg=NONE ctermfg=15 ctermbg=NONE
 " Bold
 hi User1                     guifg=#eeeeee guibg=#606060 gui=bold ctermfg=255 ctermbg=241 cterm=bold
 " Yellow
-hi User2                     guifg=#FFAF00 guibg=#606060 gui=bold ctermfg=214 ctermbg=241 cterm=bold
+hi User2                     guifg=#ffdf5f guibg=#606060 gui=bold ctermfg=221 ctermbg=241 cterm=bold
 " Green
 hi User3                     guifg=#5fff00 guibg=#606060 gui=bold ctermfg=82 ctermbg=241 cterm=bold
 " Red
-hi User4                     guifg=#870000 guibg=#606060 gui=bold ctermfg=88 ctermbg=241 cterm=bold
+hi User4                     guifg=#ffd7d7 guibg=#606060 gui=bold ctermfg=224 ctermbg=241 cterm=bold
 hi User5                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ctermbg=241 cterm=bold
 hi User6                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ctermbg=241 cterm=bold
 hi User7                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ctermbg=241 cterm=bold
 hi User8                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ctermbg=241 cterm=bold
 hi User9                     guifg=#e4e4e4 guibg=#606060 gui=bold ctermfg=254 ctermbg=241 cterm=bold
 hi StatusLine                guifg=#e4e4e4 guibg=#606060 gui=NONE ctermfg=254 ctermbg=241 cterm=NONE
-hi StatusLineNC              guifg=#585858 guibg=#303030 gui=NONE ctermfg=240 ctermbg=236 cterm=NONE
+hi StatusLineNC              guifg=#a8a8a8 guibg=#303030 gui=NONE ctermfg=248 ctermbg=236 cterm=NONE
 
 " Folds
 " -----
@@ -73,7 +73,7 @@ hi Comment                   guifg=#af875f ctermfg=137
 hi Todo                      guifg=#df5f5f guibg=NONE gui=bold ctermfg=167 ctermbg=NONE cterm=bold
 hi Constant                  guifg=#6D9CBE ctermfg=73
 hi Error                     guifg=#FFFFFF guibg=#990000 ctermfg=15 ctermbg=88
-hi WarningMsg                guifg=#800000 guibg=NONE ctermfg=1 ctermbg=NONE
+hi WarningMsg                guifg=#ffaf00 guibg=NONE ctermfg=214 ctermbg=NONE
 hi Identifier                guifg=#ffdf5f gui=NONE ctermfg=221 cterm=NONE
 hi Keyword                   guifg=#af5f00 gui=NONE ctermfg=130 cterm=NONE
 hi Number                    guifg=#87af5f ctermfg=107
@@ -82,17 +82,17 @@ hi String                    guifg=#87af5f ctermfg=107
 hi Title                     guifg=#FFFFFF ctermfg=15
 hi Type                      guifg=#df5f5f gui=NONE ctermfg=167 cterm=NONE
 hi PreProc                   guifg=#ff8700 ctermfg=208
-hi Special                   guifg=#005f00 ctermfg=22
+hi Special                   guifg=#5faf5f ctermfg=71
 
 " Diffs
 " -----
 hi DiffAdd                   guifg=#e4e4e4 guibg=#005f00 ctermfg=254 ctermbg=22
-hi DiffDelete                guifg=#000000 guibg=#660000 gui=bold ctermfg=16 ctermbg=52 cterm=bold
+hi DiffDelete                guifg=#e4e4e4 guibg=#660000 gui=bold ctermfg=254 ctermbg=52 cterm=bold
 hi DiffChange                guifg=#FFFFFF guibg=#870087 ctermfg=15 ctermbg=90
-hi DiffText                  guifg=#FFFFFF guibg=#FF0000 gui=bold ctermfg=15 ctermbg=9 cterm=bold
+hi DiffText                  guifg=#FFFFFF guibg=#af0000 gui=bold ctermfg=15 ctermbg=124 cterm=bold
 
-hi diffAdded                 guifg=#008700 ctermfg=28
-hi diffRemoved               guifg=#800000 ctermfg=1
+hi diffAdded                 guifg=#87af5f ctermfg=107
+hi diffRemoved               guifg=#df5f5f ctermfg=167
 hi diffNewFile               guifg=#FFFFFF guibg=NONE gui=bold ctermfg=15 ctermbg=NONE cterm=bold
 hi diffFile                  guifg=#FFFFFF guibg=NONE gui=bold ctermfg=15 ctermbg=NONE cterm=bold
 
@@ -124,10 +124,10 @@ hi! link mailSubject mailHeaderKey
 
 " Spell
 " ----
-hi SpellBad                  guifg=#D70000 guibg=NONE gui=undercurl ctermfg=160 ctermbg=NONE cterm=underline
-hi SpellRare                 guifg=#df5f87 guibg=NONE gui=underline ctermfg=168 ctermbg=NONE cterm=underline
-hi SpellCap                  guifg=#dfdfff guibg=NONE gui=underline ctermfg=189 ctermbg=NONE cterm=underline
-hi SpellLocal                guifg=#00FFFF guibg=NONE gui=undercurl ctermfg=51 ctermbg=NONE cterm=underline
+hi SpellBad                  guifg=NONE guibg=NONE guisp=#df5f5f gui=undercurl ctermfg=167 ctermbg=NONE cterm=underline
+hi SpellRare                 guifg=NONE guibg=NONE guisp=#df5f87 gui=undercurl ctermfg=168 ctermbg=NONE cterm=underline
+hi SpellCap                  guifg=NONE guibg=NONE guisp=#dfdfff gui=undercurl ctermfg=189 ctermbg=NONE cterm=underline
+hi SpellLocal                guifg=NONE guibg=NONE guisp=#5fafaf gui=undercurl ctermfg=73 ctermbg=NONE cterm=underline
 hi MatchParen                guifg=#FFFFFF guibg=#005f5f ctermfg=15 ctermbg=23
 
 " XML
@@ -142,6 +142,6 @@ hi! link htmlTag              xmlTag
 hi! link htmlTagName          xmlTagName
 hi! link htmlEndTag           xmlEndTag
 
-hi checkbox                  guifg=#3a3a3a guibg=NONE gui=NONE ctermfg=237 ctermbg=NONE cterm=NONE
+hi checkbox                  guifg=#808080 guibg=NONE gui=NONE ctermfg=244 ctermbg=NONE cterm=NONE
 hi checkboxDone              guifg=#5fff00 guibg=NONE gui=bold ctermfg=82 ctermbg=NONE cterm=bold
-hi checkboxNotDone           guifg=#005fdf guibg=NONE gui=bold ctermfg=26 ctermbg=NONE cterm=bold
+hi checkboxNotDone           guifg=#5fafff guibg=NONE gui=bold ctermfg=75 ctermbg=NONE cterm=bold

@@ -1,41 +1,79 @@
 # Vim Railscasts Colorscheme
 
-A color scheme based on the [RailsCasts](http://railscasts.com) TextMate theme 
-with decent support for both GUI and terminal.
-
+A dark Vim and Neovim colorscheme based on the classic RailsCasts TextMate theme, with support for GUI/truecolor (`termguicolors`), 256-color terminals, Neovim LSP diagnostics, Treesitter, and built-in `:terminal` ANSI colors.
 
 ## Installation
-You can choose between 3 different ways to install it:
 
-### Pathogen
+### lazy.nvim (Neovim)
 
-Install [Pathogen](https://github.com/tpope/vim-pathogen) and then add a 
-git submodule for your plugin:
-
-```sh
-$ cd ~/.vim
-$ git submodule add git@github.com:jpo/vim-railscasts-theme.git bundle/railscasts-theme
+```lua
+{
+  "jpo/vim-railscasts-theme",
+  priority = 1000,
+  config = function()
+    vim.cmd.colorscheme("railscasts")
+  end,
+}
 ```
 
-### Vundle
-
-Install [Vundle](https://github.com/gmarik/Vundle.vim) and then add this theme
-as a plugin to your ```.vimrc```.
+### vim-plug (Vim / Neovim)
 
 ```vim
-Plugin 'jpo/vim-railscasts-theme'
+Plug 'jpo/vim-railscasts-theme'
+```
+
+### Native Packages (Vim 8+ / Neovim)
+
+```sh
+# Vim
+git clone https://github.com/jpo/vim-railscasts-theme.git \
+  ~/.vim/pack/themes/start/vim-railscasts-theme
+
+# Neovim
+git clone https://github.com/jpo/vim-railscasts-theme.git \
+  ~/.local/share/nvim/site/pack/themes/start/vim-railscasts-theme
 ```
 
 ### Manually
 
-Copy ```railscasts.vim``` into ```~/.vim/colors/``` (Unix) or 
-```vimfiles/colors/``` (Windows).
+Copy `colors/railscasts.vim` into:
 
+- `~/.vim/colors/` (Vim on Unix/macOS)
+- `~/vimfiles/colors/` (Vim on Windows)
+- `~/.config/nvim/colors/` (Neovim)
+
+## Usage
+
+Add the following to your `~/.vimrc`:
+
+```vim
+syntax on
+set background=dark
+if has('termguicolors')
+  set termguicolors
+endif
+colorscheme railscasts
+```
+
+Or in Neovim (`init.lua`):
+
+```lua
+vim.opt.termguicolors = true
+vim.cmd.colorscheme("railscasts")
+```
+
+For 256-color terminals without truecolor support, omit `termguicolors` and ensure your terminal reports 256 colors (`set t_Co=256` if needed).
 
 ## Screenshots
 
-### GUI :
-<img src="https://raw.github.com/jpo/vim-railscasts-theme/master/screenshot_gui.jpg" />
+### GUI
 
-### Terminal with 256 colors :
-<img src="https://raw.github.com/jpo/vim-railscasts-theme/master/screenshot_256.jpg" />
+![GUI screenshot](screenshot_gui.jpg)
+
+### Terminal (256 colors)
+
+![256-color terminal screenshot](screenshot_256.jpg)
+
+## License
+
+[MIT](LICENSE)

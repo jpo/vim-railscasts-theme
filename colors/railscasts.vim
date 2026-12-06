@@ -12,7 +12,7 @@ endif
 let g:colors_name = "railscasts"
 
 hi Normal                    guifg=#e4e4e4 guibg=#121212 ctermfg=254 ctermbg=233
-hi Search                    guifg=#000000 guibg=#5f5f87 ctermfg=0 ctermbg=60 cterm=NONE
+hi Search                    guifg=#000000 guibg=#5f5f87 gui=NONE ctermfg=0 ctermbg=60 cterm=NONE
 hi Visual                    guibg=#5f5f87 ctermbg=60
 hi LineNr                    guifg=#666666 ctermfg=242
 hi Cursor                    guifg=#000000 guibg=#FFFFFF ctermfg=0 ctermbg=15
@@ -63,19 +63,18 @@ hi Pmenu                     guifg=#ffffff guibg=#444444 gui=NONE ctermfg=15 cte
 " selected item in popup
 hi PmenuSel                  guifg=#000000 guibg=#87af5f gui=NONE ctermfg=0 ctermbg=107 cterm=NONE
 " scrollbar in popup
-hi PMenuSbar                 guibg=#5A647E gui=NONE ctermfg=15 ctermbg=60 cterm=NONE
+hi PmenuSbar                 guifg=#ffffff guibg=#5A647E gui=NONE ctermfg=15 ctermbg=60 cterm=NONE
 " thumb of the scrollbar in the popup
-hi PMenuThumb                guifg=#ffffff guibg=#a8a8a8 gui=NONE ctermfg=15 ctermbg=248 cterm=NONE
+hi PmenuThumb                guifg=#ffffff guibg=#a8a8a8 gui=NONE ctermfg=15 ctermbg=248 cterm=NONE
 
 " Code constructs
 " ---------------
 hi Comment                   guifg=#af875f ctermfg=137
 hi Todo                      guifg=#df5f5f guibg=NONE gui=bold ctermfg=167 ctermbg=NONE cterm=bold
-" hi Todo                      guifg=#000000 guibg=ffff00 gui=bold ctermfg=16 ctermbg=11 cterm=bold
 hi Constant                  guifg=#6D9CBE ctermfg=73
-hi Error                     guifg=#FFFFFF guibg=#990000 ctermfg=221 ctermbg=88
+hi Error                     guifg=#FFFFFF guibg=#990000 ctermfg=15 ctermbg=88
 hi WarningMsg                guifg=#800000 guibg=NONE ctermfg=1 ctermbg=NONE
-hi Identifier                guifg=#af5f5f gui=NONE ctermfg=221 cterm=NONE
+hi Identifier                guifg=#ffdf5f gui=NONE ctermfg=221 cterm=NONE
 hi Keyword                   guifg=#af5f00 gui=NONE ctermfg=130 cterm=NONE
 hi Number                    guifg=#87af5f ctermfg=107
 hi Statement                 guifg=#af5f00 gui=NONE ctermfg=130 cterm=NONE
@@ -87,7 +86,7 @@ hi Special                   guifg=#005f00 ctermfg=22
 
 " Diffs
 " -----
-hi DiffAdd                   guifg=#e4e4e4 guibg=#519F50 ctermfg=254 ctermbg=22
+hi DiffAdd                   guifg=#e4e4e4 guibg=#005f00 ctermfg=254 ctermbg=22
 hi DiffDelete                guifg=#000000 guibg=#660000 gui=bold ctermfg=16 ctermbg=52 cterm=bold
 hi DiffChange                guifg=#FFFFFF guibg=#870087 ctermfg=15 ctermbg=90
 hi DiffText                  guifg=#FFFFFF guibg=#FF0000 gui=bold ctermfg=15 ctermbg=9 cterm=bold
@@ -143,6 +142,6 @@ hi! link htmlTag              xmlTag
 hi! link htmlTagName          xmlTagName
 hi! link htmlEndTag           xmlEndTag
 
-hi checkbox guifg=#3a3a3a guibg=NONE gui=NONE ctermfg=237 ctermbg=NONE cterm=NONE
-hi checkboxDone guifg=#5fff00 guibg=NONE gui=BOLD ctermfg=82 ctermbg=NONE cterm=BOLD
-hi checkboxNotDone guifg=#005fdf guibg=NONE gui=BOLD ctermfg=26 ctermbg=NONE cterm=BOLD
+hi checkbox                  guifg=#3a3a3a guibg=NONE gui=NONE ctermfg=237 ctermbg=NONE cterm=NONE
+hi checkboxDone              guifg=#5fff00 guibg=NONE gui=bold ctermfg=82 ctermbg=NONE cterm=bold
+hi checkboxNotDone           guifg=#005fdf guibg=NONE gui=bold ctermfg=26 ctermbg=NONE cterm=bold

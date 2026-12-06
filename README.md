@@ -64,15 +64,9 @@ vim.cmd.colorscheme("railscasts")
 
 For 256-color terminals without truecolor support, omit `termguicolors` and ensure your terminal reports 256 colors (`set t_Co=256` if needed).
 
-## Screenshots
+## Screenshot
 
-### GUI
-
-![GUI screenshot](screenshot_gui.jpg)
-
-### Terminal (256 colors)
-
-![256-color terminal screenshot](screenshot_256.jpg)
+![Railscasts colorscheme screenshot](screenshot.jpg)
 
 ## License
 

@@ -226,3 +226,26 @@ if has('nvim')
   hi! link @diff.minus       Removed
   hi! link @diff.delta       Changed
 endif
+
+" Terminal ANSI Colors
+" --------------------
+if has('nvim')
+  let g:terminal_color_0  = '#1c1c1c'
+  let g:terminal_color_1  = '#df5f5f'
+  let g:terminal_color_2  = '#87af5f'
+  let g:terminal_color_3  = '#dfaf5f'
+  let g:terminal_color_4  = '#6d9cbe'
+  let g:terminal_color_5  = '#af87d7'
+  let g:terminal_color_6  = '#5fafaf'
+  let g:terminal_color_7  = '#e4e4e4'
+  let g:terminal_color_8  = '#666666'
+  let g:terminal_color_9  = '#ff875f'
+  let g:terminal_color_10 = '#87d7af'
+  let g:terminal_color_11 = '#ffdf5f'
+  let g:terminal_color_12 = '#87afff'
+  let g:terminal_color_13 = '#dfdfff'
+  let g:terminal_color_14 = '#87d7d7'
+  let g:terminal_color_15 = '#ffffff'
+elseif has('terminal')
+  let g:terminal_ansi_colors = ['#1c1c1c', '#df5f5f', '#87af5f', '#dfaf5f', '#6d9cbe', '#af87d7', '#5fafaf', '#e4e4e4', '#666666', '#ff875f', '#87d7af', '#ffdf5f', '#87afff', '#dfdfff', '#87d7d7', '#ffffff']
+endif

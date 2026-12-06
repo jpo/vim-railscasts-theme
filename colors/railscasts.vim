@@ -1,7 +1,7 @@
 "
 " Name:    railscasts.vim
 " URL:     https://github.com/jpo/vim-railscasts-theme
-" License: MIT <http://opensource.org/licenses/MIT>
+" License: MIT <https://opensource.org/licenses/MIT>
 "
 
 set background=dark

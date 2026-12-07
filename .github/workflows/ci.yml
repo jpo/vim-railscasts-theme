@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  smoke-test:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,24 +20,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y vim neovim
 
-      - name: Smoke-test in Vim (256-color and termguicolors)
+      - name: Run Neovim and Vim test suites
+        run: ./tests/run.sh
+
+      - name: Verify clean load in Vim 256-color and compatible mode
         run: |
           for mode in "set t_Co=256" "set termguicolors"; do
             vim --clean -u NONE -i NONE --not-a-term \
-              -c "set rtp+=." \
-              -c "$mode" \
-              -c "syntax on" \
-              -c "let v:errmsg = ''" \
-              -c "let out = execute('colorscheme railscasts')" \
-              -c "if !empty(v:errmsg) || !empty(out) | call writefile([v:errmsg, out], '/dev/stderr') | cquit 1 | endif" \
-              -c "if get(g:, 'colors_name', '') !=# 'railscasts' | cquit 2 | endif" \
-              -c "qall!"
-          done
-
-      - name: Smoke-test in Neovim (256-color and termguicolors)
-        run: |
-          for mode in "set notermguicolors" "set termguicolors"; do
-            nvim --headless -u NONE -i NONE \
               -c "set rtp+=." \
               -c "$mode" \
               -c "syntax on" \
